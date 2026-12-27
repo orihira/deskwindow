@@ -1,9 +1,41 @@
-<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DeskWindow Tracker</title>
-<style>body{font:16px system-ui;background:#171923;color:#eee;margin:16px}button,input{font:inherit;padding:10px;margin:4px;border-radius:8px}video,canvas{width:100%;max-width:480px}a{color:#8cf}#status{white-space:pre-wrap}</style>
-<h1>DeskWindow Tracker</h1><p>固定した印刷マーカーをカメラに映してね。正面と天板の枠中央を順に記録すると追跡を送信するよ。PC中継のアドレスを入力して接続する。</p>
-<label>PC中継 URL <input id="url" placeholder="https://192.168.1.10:8765"></label>
-<label>マーカー外枠の幅 (cm) <input id="size" type="number" value="15" min="3" max="100"></label>
-<label>中継キー <input id="key" type="password"></label><br>
-<button id="start">カメラ開始</button><button id="cal1">① 正面の枠を記録</button><button id="cal2">② 天板の枠を記録</button><button id="reset">リセット</button>
-<video id="video" playsinline muted hidden></video><canvas id="view"></canvas><p id="status">停止中</p>
-<p><a href="marker.svg" target="_blank">印刷用マーカー</a></p><script src="tracker.js"></script></html>
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f2f2f7">
+<title>Desk Window</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<header><div class="eyebrow">DESK WINDOW</div><h1>トラッカー</h1><p>カメラを使って箱の視点を合わせる</p></header>
+<section class="card preview">
+<div class="cardhead"><h2>カメラ</h2><span class="pill" id="badge">停止中</span></div>
+<div class="viewport"><video id="video" playsinline muted hidden></video><canvas id="view" hidden></canvas><div id="placeholder"><div class="lens">◎</div>カメラプレビュー</div></div>
+<button class="primary" id="start">カメラ開始</button>
+<p id="status" role="status" aria-live="polite">停止中</p>
+</section>
+<section class="card">
+<div class="cardhead"><h2>画面の校正</h2><span class="pill" id="progress">0 / 2</span></div>
+<p>固定したマーカーを映しながら、各画面の枠中央で順番に記録してね。</p>
+<button class="row" id="cal1"><span class="num">1</span><span>正面の枠を記録</span><span class="mark" id="mark1">›</span></button>
+<button class="row" id="cal2"><span class="num">2</span><span>天板の枠を記録</span><span class="mark" id="mark2">›</span></button>
+<button class="textbtn" id="reset">校正をリセット</button>
+</section>
+<section class="card">
+<div class="cardhead"><h2>センサー</h2><span class="pill" id="sensorState">未確認</span></div>
+<p>カメラ映像でマーカーを追跡する方式。SafariからLiDARの深度やARKitの位置情報を直接取得する機能はないよ。</p>
+<button class="textbtn" id="motion">端末の向きの権限を確認</button>
+<p id="motionStatus">向きセンサーは追跡計算には使用していないよ。</p>
+</section>
+<details class="card"><summary>PC接続とマーカー設定</summary>
+<label>PC中継 URL<input id="url" type="url" placeholder="https://192.168.1.10:8765" autocapitalize="none"></label>
+<label>マーカー外枠の幅（cm）<input id="size" type="number" value="15" min="3" max="100"></label>
+<label>中継キー<input id="key" type="password" autocomplete="off"></label>
+<a href="marker.svg" target="_blank" rel="noopener">印刷用マーカーを開く ↗</a>
+</details>
+<footer>Desk Window · Web Tracker</footer>
+</main>
+<script src="tracker.js"></script><script src="ui.js"></script>
+</body></html>

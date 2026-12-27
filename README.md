@@ -4,7 +4,7 @@
 
 ## 公開
 
-GitHubリポジトリに index.html、tracker.js、marker.svg を置き、Settings → Pages で対象ブランチのルートを公開する。relay.py、秘密鍵、トークンは公開しない。公開URLが https://NAME.github.io/REPO/ なら中継の origin は https://NAME.github.io。
+GitHubリポジトリに index.html、tracker.js、ui.js、style.css、marker.svg を置き、Settings → Pages で対象ブランチのルートを公開する。relay.py、秘密鍵、トークンは公開しない。公開URLが https://NAME.github.io/REPO/ なら中継の origin は https://NAME.github.io。
 
 ## PC
 
@@ -28,3 +28,6 @@ Unity/Windows版の既定UDPポート9000へ中継する。ポートを変更し
 
 ## 自動再生
 今回のWindows版と組み合わせると、有効な追跡データの初回受信でダンスが始まる。ブラウザ版はマーカーを映し続けてね。実機動作は未検証。
+
+## UIについて
+iPhone向けにシステムフォント、ライト・ダーク表示、セーフエリア、カメラ状態と校正進捗を追加した。向きセンサーは権限の有無を確認できるが、現在の位置推定には使っていない。Safariの通常のWeb APIからLiDARの深度データやARKitの世界座標は直接取得できない。実機での表示と追跡は未確認。
