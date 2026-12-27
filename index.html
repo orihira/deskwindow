@@ -1,9 +1,9 @@
 <!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DeskWindow Tracker</title>
 <style>body{font:16px system-ui;background:#171923;color:#eee;margin:16px}button,input{font:inherit;padding:10px;margin:4px;border-radius:8px}video,canvas{width:100%;max-width:480px}a{color:#8cf}#status{white-space:pre-wrap}</style>
-<h1>DeskWindow Tracker</h1><p>印刷したマーカーをカメラに映してね。PC中継のアドレスを入力して接続する。</p>
+<h1>DeskWindow Tracker</h1><p>固定した印刷マーカーをカメラに映してね。正面と天板の枠中央を順に記録すると追跡を送信するよ。PC中継のアドレスを入力して接続する。</p>
 <label>PC中継 URL <input id="url" placeholder="https://192.168.1.10:8765"></label>
 <label>マーカー外枠の幅 (cm) <input id="size" type="number" value="15" min="3" max="100"></label>
 <label>中継キー <input id="key" type="password"></label><br>
-<button id="start">カメラ開始</button><button id="cal1">① 基準点を記録</button><button id="cal2">② 基準点を記録</button><button id="reset">リセット</button>
+<button id="start">カメラ開始</button><button id="cal1">① 正面の枠を記録</button><button id="cal2">② 天板の枠を記録</button><button id="reset">リセット</button>
 <video id="video" playsinline muted hidden></video><canvas id="view"></canvas><p id="status">停止中</p>
 <p><a href="marker.svg" target="_blank">印刷用マーカー</a></p><script src="tracker.js"></script></html>

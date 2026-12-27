@@ -49,8 +49,8 @@ function quaternion(m){
 }
 async function send(p){
  if(!first||!second||busy||performance.now()-lastSend<50)return;
- let x=sub(second,first);x[1]=0;if(Math.hypot(...x)<.05)return;x=norm(x);
- let y=[0,1,0],z=cross(x,y),o=first.map((v,i)=>(v+second[i])/2),rel=sub(worldPos(p),o);
+ let z=sub(first,second);z[1]=0;if(Math.hypot(...z)<.05)return;z=norm(z);
+ let y=[0,1,0],x=norm(cross(y,z)),o=first.map((v,i)=>(v+second[i])/2),rel=sub(worldPos(p),o);
  // Camera coordinates use x right, y down, z forward. Convert to right handed y up, z back.
  let basis=[x,y,z],pos=basis.map(a=>dot(a,rel));pos[2]*=-1;
  let axes=p.axes;
